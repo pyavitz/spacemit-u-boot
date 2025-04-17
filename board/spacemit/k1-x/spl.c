@@ -645,6 +645,16 @@ bool get_mac_address(uint64_t *mac_addr)
 	return false;
 }
 
+void name_to_standar(char *name)
+{
+	if (0 == strcmp(name, "x1_orangepi-rv2")) {
+		strcpy(name, "k1-x_orangepi-rv2");
+		pr_info("Change non standar name to %s\n", name);
+	} else
+		pr_debug("Undefined non standar name\n");
+}
+
+
 char *get_product_name(void)
 {
 	char *name = NULL;
@@ -653,6 +663,8 @@ char *get_product_name(void)
 	if ((k1x_eeprom_init() >= 0) && (NULL != name) &&
 		(0 == spacemit_eeprom_read(name, TLV_CODE_PRODUCT_NAME))) {
 		pr_info("Get product name from eeprom %s\n", name);
+		if (0 != strncmp(name, "k1", 2))
+			name_to_standar(name);
 		return name;
 	}
 
